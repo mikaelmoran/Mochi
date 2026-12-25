@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EspMochi – install the firmware</title>
+<meta name="description" content="A little pet to look after, on the round screen of the Waveshare ESP32-S3-Touch-LCD-1.28. Install it straight from your browser.">
+<meta property="og:title" content="EspMochi">
+<meta property="og:description" content="A little pet that hatches, grows up and lives on a meadow under the sky of the hour. Install it straight from your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c5cd6'/%3E%3Cellipse cx='32' cy='36' rx='19' ry='17' fill='white'/%3E%3Ccircle cx='25' cy='34' r='3' fill='%232a2340'/%3E%3Ccircle cx='39' cy='34' r='3' fill='%232a2340'/%3E%3C/svg%3E">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+:root{--bg:#faf7fd;--surface:#fff;--text:#2a2340;--muted:#625a7a;--border:#ebe4f3;--accent:#6d4fd0;--grad:linear-gradient(135deg,#8b6cf0,#ec6fa4);--shadow:0 1px 2px rgba(42,35,64,.06),0 8px 24px rgba(42,35,64,.06);--glass:0 20px 50px rgba(42,30,80,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg)}
+a{color:var(--accent)}
+img{display:block;width:100%;height:auto}
+code,kbd{font:600 .9em ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1ecf8;border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(250,247,253,.94);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px;font-weight:650;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+nav .brand{margin-right:auto;font-size:17px;font-weight:750;color:var(--text)}
+@media(max-width:640px){nav a:not(.brand,.all){display:none}}
+.hero{padding:64px 0;background:radial-gradient(900px 500px at 85% 0,rgba(236,111,164,.14),transparent),radial-gradient(700px 400px at 10% 100%,rgba(139,108,240,.10),transparent)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:18.5px;color:var(--muted);max-width:540px;margin:0 0 26px}
+.btn,button[slot=activate]{display:inline-block;font:inherit;font-weight:700;padding:14px 24px;border-radius:12px;border:0;background:var(--grad);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover,button[slot=activate]:hover{filter:brightness(1.08)}
+.glass{border-radius:50%;border:10px solid #1d1830;box-shadow:var(--glass)}
+.hero .glass{max-width:420px;margin:auto}
+section{padding:60px 0}
+section.alt{background:var(--surface);border-block:1px solid var(--border)}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;letter-spacing:-.015em;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:680px;font-size:17px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:26px}
+.card ol,.card ul,.steps{margin:0;padding-left:1.3em}
+.card li+li{margin-top:10px}
+#version{color:var(--muted);font-weight:500;font-size:15px}
+esp-web-install-button{display:block;margin:16px 0 20px}
+.notice{display:block;padding:14px 16px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.steps li::marker{font-weight:800;color:var(--accent)}
+.steps p,.shots p{margin:0;color:var(--muted);font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 26px;text-align:center}
+.shots .glass{border-width:7px;margin-bottom:14px}
+.forms{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:8px 0 0;padding:0;list-style:none;text-align:center}
+.forms b{display:block}
+.forms span{color:var(--muted);font-size:14px}
+details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 2px}
+footer{padding:32px 0 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--border)}
+@media(max-width:860px){.hero .wrap,.two,.steps{grid-template-columns:1fr}.hero{padding:44px 0}.steps{gap:22px}.shots{grid-template-columns:1fr 1fr}.forms{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#">EspMochi</a>
+<a class="all" href="/">All projects</a><a href="#install">Install</a><a href="#start">Getting started</a><a href="#care">Care</a><a href="#help">Help</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>A little pet that lives on your desk</h1>
+<p class="lead">Mochi hatches from an egg, gets hungry, wants to play and falls asleep at bedtime. Look after it well and it grows up into one of six adults. It lives on a small meadow under the sky of the hour, on a round Waveshare screen, and you install it from this page.</p>
+<a class="btn" href="#install">Go to install</a>
+</div>
+<img class="glass" src="img/evening.png" width="480" height="480" alt="Lumi, a round yellow pet with an antenna, on a meadow at sunset">
+</div></header>
+
+<section id="install" class="alt"><div class="wrap">
+<h2>Install</h2>
+<p class="sub">You need a <b>Waveshare ESP32-S3-Touch-LCD-1.28</b> (16 MB flash), a USB cable and a computer with Chrome or Edge. Other boards and screens are wired differently and will not work.</p>
+<div class="two">
+<div class="card">
+<h3>EspMochi <span id="version"></span></h3>
+<esp-web-install-button manifest="manifest.json">
+<button slot="activate">Install EspMochi</button>
+<span slot="unsupported" class="notice"><b>This browser cannot install over USB.</b> Open this page in Chrome or Edge on a computer.</span>
+<span slot="not-allowed" class="notice"><b>This page must be opened over https</b> to install.</span>
+</esp-web-install-button>
+<ol>
+<li>Connect the board with a USB data cable. Some cables can only charge.</li>
+<li>Press the button and choose the port. It is often called something like <code>USB Single Serial</code> or <code>CH343</code>.</li>
+<li>First time: tick <b>Erase device</b>. When you update: leave it unticked to keep your Wi-Fi, settings and your pet.</li>
+</ol>
+<p style="margin:16px 0 0;color:var(--muted);font-size:15px">Running EspSkyRadar or EspFishBowl on the board today? Leave <b>Erase device</b> unticked, and Mochi takes over its Wi-Fi.</p>
+</div>
+<div class="card">
+<h3>Board not found?</h3>
+<ul>
+<li>Try another cable or USB port, preferably without a hub.</li>
+<li>Close other programs that use the port, such as Arduino IDE or PlatformIO.</li>
+<li>Hold <kbd>BOOT</kbd>, briefly press <kbd>RESET</kbd>, release <kbd>BOOT</kbd> and try again.</li>
+<li>No port at all on Windows or Mac? Install the <a href="https://www.wch-ic.com/products/CH343.html" rel="noopener">CH343 driver</a>.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="start"><div class="wrap">
+<h2>Getting started</h2>
+<p class="sub">The egg hatches in a minute and a half, Wi-Fi or not. Wi-Fi gives Mochi the right time of day and its own web page.</p>
+<ol class="steps">
+<li><h3>Scan the QR code</h3><p>Without a saved network the board shows a QR code. Scan it with your phone to join the board's own network.</p></li>
+<li><h3>Choose your Wi-Fi</h3><p>The settings page opens by itself. If not, go to <code>192.168.4.1</code>. Pick your 2.4 GHz home network and enter the password.</p></li>
+<li><h3>Say hello</h3><p>Open <code>http://mochi.local</code> on the same network. Give your pet a name and set its bedtime and your time zone.</p></li>
+</ol>
+</div></section>
+
+<section id="care" class="alt"><div class="wrap">
+<h2>Looking after it</h2>
+<p class="sub">A bubble above Mochi shows what it needs most. Tap the meadow for the menu: status, a meal, a treat, a game, a bath, medicine and the light. Stroke it gently and it giggles; shake the board and it gets dizzy.</p>
+<div class="shots">
+<div><img class="glass" src="img/hungry.png" width="480" height="480" loading="lazy" alt="Mochi, hungry, with a rice ball in a bubble and a poop beside it"><h3>It tells you</h3><p>Hungry, bored, dirty, ill or sleepy: the bubble shows it, and the face does too.</p></div>
+<div><img class="glass" src="img/menu.png" width="480" height="480" loading="lazy" alt="Seven round buttons around the pet"><h3>Tap for the menu</h3><p>Hold a button to see its name, slide to another, let go to choose. Treats make it happy, but too many make it ill.</p></div>
+<div><img class="glass" src="img/game.png" width="480" height="480" loading="lazy" alt="The catch game with falling stars and a ring for the time left"><h3>Play catch</h3><p>Tilt the board or hold a finger to move. Catch ten stars before the ring runs out; dodge the storm clouds.</p></div>
+<div><img class="glass" src="img/status.png" width="480" height="480" loading="lazy" alt="Bars for food, fun, energy, cleanliness and health"><h3>How it is doing</h3><p>Food, fun, energy, cleanliness, health and weight at a glance.</p></div>
+<div><img class="glass" src="img/sleeping.png" width="480" height="480" loading="lazy" alt="Bun asleep under a polka-dot blanket at night"><h3>Good night</h3><p>It falls asleep at bedtime. Tuck it in and the screen dims until morning.</p></div>
+<div><img class="glass" src="img/growing.png" width="480" height="480" loading="lazy" alt="A flash of light as the pet grows up: Mochi is now a Lumi!"><h3>It grows up</h3><p>Egg, baby, child and teenager in four days, then an adult that shows how it was cared for.</p></div>
+</div>
+<ul class="forms" aria-label="The six adults">
+<li><b>Lumi</b><span>loves to play</span></li>
+<li><b>Fern</b><span>well fed and clean</span></li>
+<li><b>Bun</b><span>stroked a lot</span></li>
+<li><b>Chonk</b><span>too many treats</span></li>
+<li><b>Nimbus</b><span>a few mistakes</span></li>
+<li><b>Grump</b><span>many mistakes</span></li>
+</ul>
+<p class="sub" style="margin:40px 0 0">Mochi also has its own web page on your home network: the screen live, its needs, a diary of what happened, and buttons to feed it or turn off the light from the sofa. No app or account needed.</p>
+</div></section>
+
+<section id="help"><div class="wrap">
+<h2>Help</h2>
+<details><summary>How do I update?</summary><p>Connect the board and install again from this page, but leave <b>Erase device</b> unticked. Your Wi-Fi, settings and pet are kept.</p></details>
+<details><summary>What happens when it is switched off?</summary><p>Time goes on: when it is switched on again it has grown older and is hungrier. Mistakes made while it was off are forgiven, and at most a week passes.</p></details>
+<details><summary>Can it run away?</summary><p>Not in the default gentle mode. In hard mode, chosen on the web page, a pet left with no health for two hours sets off on an adventure and leaves a letter. Tap the letter to find a new egg.</p></details>
+<details><summary>How do I change Wi-Fi?</summary><p>Hold the BOOT button for three seconds. The QR code appears again.</p></details>
+<details><summary>mochi.local does not open</summary><p>Check that your phone or computer is on the same network, and type <code>http://</code> in front. Not all devices support these names. Press BOOT briefly to see the board's address.</p></details>
+</div></section>
+
+<footer><div class="wrap">© 2026 Mikael Morán. Font: Fredoka, SIL Open Font License 1.1.</div></footer>
+<script>
+fetch("manifest.json").then(r=>r.json()).then(m=>{document.getElementById("version").textContent="version "+m.version}).catch(()=>{});
+</script>
+</body>
+</html>
